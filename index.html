@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CineVI – Log In / Sign Up</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="auth">
+
+    <!-- Tab switch (CSS only: radio buttons + labels) -->
+    <input type="radio" name="tab" id="tab-login" class="tab-radio" checked>
+    <input type="radio" name="tab" id="tab-signup" class="tab-radio">
+
+    <header class="brand">
+      <h1 class="brand__title">CineVI</h1>
+      <p class="brand__tagline">Book tickets, enjoy the show.</p>
+    </header>
+
+    <section class="card">
+      <div class="tabs">
+        <label for="tab-login" class="tabs__item tabs__item--login">Log In</label>
+        <label for="tab-signup" class="tabs__item tabs__item--signup">Sign Up</label>
+      </div>
+
+      <!-- Log In form -->
+      <form class="form form--login" action="#" method="post">
+        <div class="field">
+          <label class="field__label" for="login-email">Email</label>
+          <input class="field__input" type="email" id="login-email" name="email" placeholder="you@email.com" required>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="login-password">Password</label>
+          <input class="field__input" type="password" id="login-password" name="password" placeholder="••••••••" required>
+        </div>
+
+        <button class="btn" type="submit">Log In</button>
+      </form>
+
+      <!-- Sign Up form -->
+      <form class="form form--signup" action="#" method="post">
+        <div class="field">
+          <label class="field__label" for="signup-name">Full Name</label>
+          <input class="field__input" type="text" id="signup-name" name="name" placeholder="Jane Doe" required>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="signup-email">Email</label>
+          <input class="field__input" type="email" id="signup-email" name="email" placeholder="you@email.com" required>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="signup-password">Password</label>
+          <input class="field__input" type="password" id="signup-password" name="password" placeholder="••••••••" required>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="signup-confirm">Confirm Password</label>
+          <input class="field__input" type="password" id="signup-confirm" name="confirm" placeholder="••••••••" required>
+        </div>
+
+        <button class="btn" type="submit">Create Account</button>
+      </form>
+    </section>
+
+  </main>
+</body>
+</html>
