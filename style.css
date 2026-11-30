@@ -45,6 +45,32 @@ body {
   pointer-events: none;
 }
 
+/* ---------- Back link ---------- */
+.back-link {
+  align-self: center;
+  width: 100%;
+  max-width: 360px; /* same width as the card so it lines up with its left edge */
+  margin-bottom: 20px;
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.back-link__arrow {
+  color: var(--accent);
+}
+
+.back-link:hover {
+  color: var(--text);
+}
+
+.back-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: var(--radius);
+}
+
 /* ---------- Brand ---------- */
 .brand {
   text-align: center;

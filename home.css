@@ -1,0 +1,294 @@
+/* ---------- Design tokens (same as the login page) ---------- */
+:root {
+  --bg: #0f0f0f;
+  --surface: #1a1a1a;
+  --border: #2a2a2a;
+  --text: #e8e8e8;
+  --muted: #8a8a8a;
+  --accent: #c8a96e;
+  --on-accent: #111111;
+
+  --radius: 4px;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --topbar-h: 56px;
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---------- Top bar ---------- */
+.topbar {
+  height: var(--topbar-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo__mark {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.625rem;
+  font-weight: 600;
+}
+
+.logo__name {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  padding: 11px 20px;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.2;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: filter 0.2s ease, border-color 0.2s ease;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.btn--primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn--primary:hover {
+  filter: brightness(1.08);
+}
+
+.btn--dark {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.btn--dark:hover {
+  border-color: var(--accent);
+}
+
+.btn--outline {
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.btn--outline:hover {
+  border-color: var(--accent);
+}
+
+.btn--sm {
+  padding: 8px 14px;
+}
+
+/* ---------- Hero layout ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  min-height: calc(100vh - var(--topbar-h));
+}
+
+/* ---------- Left: content ---------- */
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px 56px;
+  max-width: 640px;
+}
+
+.eyebrow {
+  margin: 0 0 20px;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.eyebrow--small {
+  margin-bottom: 8px;
+  font-size: 0.625rem;
+}
+
+.hero__title {
+  margin: 0 0 24px;
+  max-width: 11em;
+  font-size: clamp(2.25rem, 4.4vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.hero__text {
+  margin: 0 0 32px;
+  max-width: 26em;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+
+/* ---------- Stats ---------- */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin: 0;
+  padding-top: 24px;
+  max-width: 475px;
+  border-top: 1px solid var(--border);
+}
+
+.stats__value {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.stats__label {
+  margin: 0;
+  font-size: 0.6875rem;
+  color: var(--muted);
+}
+
+/* ---------- Right: featured movie ---------- */
+.hero__media {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 360px;
+
+  /* Put your photo at assets/hero.jpg.
+     If the file is missing, the gradient below is shown instead. */
+  background:
+    url("assets/hero.jpg") center / cover no-repeat,
+    radial-gradient(ellipse at 85% 15%, #e3ebf2 0%, #86a6c4 25%, #2f4a66 55%, #0f1a26 100%);
+}
+
+/* Fade from the page background on the left + dark at the bottom for text */
+.hero__media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--bg) 0%, rgba(15, 15, 15, 0) 40%),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 35%);
+  pointer-events: none;
+}
+
+.featured {
+  position: relative; /* sits above the ::before overlay */
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 32px;
+}
+
+.featured__title {
+  margin: 0 0 6px;
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.featured__meta {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: #b5b5b5;
+}
+
+.play {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.35);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.play:hover {
+  background: rgba(0, 0, 0, 0.6);
+  border-color: var(--accent);
+}
+
+.play:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Tablet / mobile ---------- */
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  /* Image goes below the text */
+  .hero__media {
+    min-height: 420px;
+  }
+
+  .hero__media::before {
+    background:
+      linear-gradient(180deg, var(--bg) 0%, rgba(15, 15, 15, 0) 30%),
+      linear-gradient(0deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 35%);
+  }
+
+  .hero__content {
+    max-width: none;
+    padding: 40px 24px;
+  }
+
+  .topbar {
+    padding: 0 20px;
+  }
+}

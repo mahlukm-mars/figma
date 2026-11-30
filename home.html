@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CineVI – Book tickets, enjoy the show</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="home.css">
+</head>
+<body>
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <a class="logo" href="home.html" aria-label="CineVI home">
+      <span class="logo__mark">VI</span>
+      <span class="logo__name">CineVI</span>
+    </a>
+    <a class="btn btn--outline btn--sm" href="index.html">Log in</a>
+  </header>
+
+  <main class="hero">
+
+    <!-- Left: intro -->
+    <section class="hero__content">
+      <p class="eyebrow">Your next story starts here</p>
+
+      <h1 class="hero__title">Big-screen moments, booked in minutes.</h1>
+
+      <p class="hero__text">
+        Discover what's showing, choose your favorite seats, and arrive ready for the show.
+      </p>
+
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="index.html">Get started</a>
+        <a class="btn btn--dark" href="index.html">I already have an account</a>
+      </div>
+
+      <dl class="stats">
+        <div class="stats__item">
+          <dt class="stats__value">9</dt>
+          <dd class="stats__label">Movies to explore</dd>
+        </div>
+        <div class="stats__item">
+          <dt class="stats__value">3</dt>
+          <dd class="stats__label">Cinema locations</dd>
+        </div>
+        <div class="stats__item">
+          <dt class="stats__value">4</dt>
+          <dd class="stats__label">Screen experiences</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Right: featured movie -->
+    <aside class="hero__media" aria-label="Now showing">
+      <div class="featured">
+        <div class="featured__info">
+          <p class="eyebrow eyebrow--small">Now showing</p>
+          <h2 class="featured__title">Echoes of Tomorrow</h2>
+          <p class="featured__meta">Sci-Fi · 132 min · ★ 8.2</p>
+        </div>
+
+        <button class="play" type="button" aria-label="Play trailer">
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+            <path d="M3 1.5v11l9-5.5z" fill="currentColor"/>
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+  </main>
+</body>
+</html>
